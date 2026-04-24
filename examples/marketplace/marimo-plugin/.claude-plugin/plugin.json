@@ -1,0 +1,4 @@
+{
+  "name": "marimo-plugin",
+  "description": "Example plugin used by `make smoke`."
+}

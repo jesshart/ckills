@@ -1,0 +1,61 @@
+[project]
+name = "ckills"
+version = "0.1.0"
+description = "A thin Typer wrapper over `npx skills` that installs skills into Claude Code plugin directories."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Jesse Hartman" }]
+keywords = ["cli", "claude-code", "skills", "plugin", "typer"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development",
+]
+dependencies = [
+    "typer>=0.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/jesshart/ckills"
+Source = "https://github.com/jesshart/ckills"
+Issues = "https://github.com/jesshart/ckills/issues"
+Changelog = "https://github.com/jesshart/ckills/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pre-commit>=3.8",
+    "ty>=0.0.9",
+]
+
+[project.scripts]
+ckills = "main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ckills"]
+force-include = { "main.py" = "main.py" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"main.py" = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
